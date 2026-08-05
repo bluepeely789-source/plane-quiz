@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { supabase } from "@/lib/supabase";
 
 type Question = { question: string; choices: string[]; answer: number; explanation: string };
 
@@ -35,9 +34,6 @@ export default function Home() {
     if (current === questions.length - 1) {
       const finalScore = score;
       setFinished(true);
-      setSaveState("saving");
-      const { error } = await supabase.from("quiz_scores").insert({ score: finalScore, question_total: questions.length });
-      setSaveState(error ? "error" : "saved");
       return;
     }
     setCurrent((oldQuestion) => oldQuestion + 1);
